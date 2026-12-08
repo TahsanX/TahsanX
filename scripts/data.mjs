@@ -7,7 +7,7 @@ export const me = {
   role: 'Software Engineer',
   tag: 'Backend, geospatial systems and on-device apps — plus the LLM pipelines around them.',
   blurb:
-    'Software engineer with a year of independent product work alongside professional backend experience — most recently 95 endpoints across 15 modules on a Fastify and TypeScript service, with PostgreSQL, Drizzle, Redis and Zod. I build full-stack applications and AI-powered workflows in Node, FastAPI, React, Next.js, LangChain and LangGraph, with most of the engineering attention on API design, performance and geospatial systems.',
+    'Software Engineer with 1+ year of independent development, plus backend experience at work. I build full-stack apps and AI-powered workflows with Node.js, FastAPI, React, Next.js and LangChain. Off the clock: football and video games.',
   location: 'Dhaka, Bangladesh',
   facts: ['B.Sc. CSE \u00b7 RUET \u00b7 2023\u20142027', '200+ LeetCode solved', '2 papers \u00b7 AACL-IJCNLP, ICCIT'],
 }
