@@ -27,7 +27,7 @@ export const projects = [
   {
     name: 'Territory Runner',
     when: 'Dec 2026',
-    kind: 'Android',
+    kind: 'Live',
     href: 'https://github.com/TahsanX/Territory-Runner',
     one: 'Close a GPS loop, own the ground inside it — overlaps change hands in PostGIS.',
     wins: [
