@@ -1,6 +1,6 @@
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/m-hero.svg" />
-  <img src="assets/hero.svg" width="840" alt="Tahsan Zahid, Software Engineer in Dhaka, Bangladesh. Backend, geospatial systems and on-device apps, plus the LLM pipelines around them. Software Engineer with 1+ year of independent development, plus backend experience at work. Builds full-stack apps and AI-powered workflows with Node.js, FastAPI, React, Next.js and LangChain. Off the clock: football and video games. B.Sc. CSE at RUET 2023 to 2027, 200+ LeetCode solved, two papers at AACL-IJCNLP and ICCIT. Beside the text, a GitFut player card rating this GitHub profile 62 out of 99." />
+  <source media="(max-width: 640px)" srcset="assets/m-hero.svg?v=2" />
+  <img src="assets/hero.svg?v=2" width="840" alt="Tahsan Zahid, Software Engineer in Dhaka, Bangladesh. Backend, geospatial systems and on-device apps, plus the LLM pipelines around them. Software Engineer with 1+ year of independent development, plus backend experience at work. Builds full-stack apps and AI-powered workflows with Node.js, FastAPI, React, Next.js and LangChain. Off the clock: football and video games. B.Sc. CSE at RUET 2023 to 2027, 200+ LeetCode solved, two papers at AACL-IJCNLP and ICCIT. Beside the text, a GitFut player card rating this GitHub profile 62 out of 99." />
 </picture>
 
 <a href="https://www.tahsan.tech/"><img src="assets/link-website.svg" alt="tahsan.tech" height="32" /></a>
