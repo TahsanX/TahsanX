@@ -65,50 +65,52 @@ function hero(W) {
 // ---------------------------------------------------------------- one project
 // Each project is its own file so the README can wrap it in a link: an <img>
 // has no clickable regions inside it.
-function workCard(W, pr, n) {
-  const p = PAD(W)
-  const wide = wideQ(W)
+// GitHub's sanitiser drops an <a> wrapped around a <picture>, so a linkable
+// card cannot carry a mobile variant. 334 solves it instead: two sit side by
+// side in the desktop README column, and one is close to a phone's full width,
+// so the card is never scaled down.
+const WORK_W = 334
+
+function workCard(pr, n) {
+  const W = WORK_W
+  const p = 18
   const inner = W - p * 2
-  let y = p + 18
+  let y = p + 16
   let b = ''
 
-  b += text(String(n).padStart(2, '0'), { x: p, y, size: 11, mono: true, w: 600, track: 0.06, fill: C.accent })
-  b += text(pr.name, { x: p + 26, y: y + 1, size: 16, w: 700, track: -0.005 })
+  b += text(String(n).padStart(2, '0'), { x: p, y, size: 10.5, mono: true, w: 600, track: 0.06, fill: C.accent })
+  b += text(pr.name, { x: p + 25, y: y + 1, size: 15, w: 700, track: -0.005 })
+  const kw = tw(pr.kind.toUpperCase(), { size: 8.5, mono: true, track: 0.08 })
+  b += rect(W - p - kw - 14, y - 11, kw + 14, 17, { rx: 8.5, fill: C.accent, op: 0.1 })
+  b += text(pr.kind.toUpperCase(), { x: W - p - 7, y, size: 8.5, mono: true, w: 500, track: 0.08, fill: C.accent, anchor: 'end' })
+  y += 19
 
-  const dateW = tw(pr.when, { size: 9.5, mono: true, track: 0.04 })
-  b += text(pr.when, { x: W - p, y, size: 9.5, mono: true, track: 0.04, fill: C.dim, anchor: 'end' })
-  const kw = tw(pr.kind.toUpperCase(), { size: 9, mono: true, track: 0.08 })
-  const kx = W - p - dateW - 12 - kw - 14
-  b += rect(kx, y - 11, kw + 14, 17, { rx: 8.5, fill: C.accent, op: 0.1 })
-  b += text(pr.kind.toUpperCase(), { x: kx + 7, y, size: 9, mono: true, w: 500, track: 0.08, fill: C.accent })
-  y += 20
-
-  const one = para(pr.one, { x: p, y, maxW: inner, size: 12, fill: C.mute, lh: 1.5 })
+  const one = para(pr.one, { x: p, y, maxW: inner, size: 11, fill: C.mute, lh: 1.5 })
   b += one.svg
-  y += one.height + 20
+  y += one.height + 18
 
   // The measured results, one per line, each led by an accent tick.
   pr.wins.forEach((w) => {
-    b += rect(p + 1, y - 8, 2, 9, { fill: C.accent, op: 0.8 })
-    const l = para(w, { x: p + 12, y, maxW: inner - 12, size: 11, fill: C.text, op: 0.82, lh: 1.5 })
+    const l = para(w, { x: p + 11, y, maxW: inner - 11, size: 10.5, fill: C.text, op: 0.82, lh: 1.5 })
+    b += rect(p + 1, y - 7.5, 2, 8 + l.height, { fill: C.accent, op: 0.75 })
     b += l.svg
-    y += l.height + 17
+    y += l.height + 15
   })
-  y += 4
+  y += 3
 
-  const hint = 'View the repo'
-  const hintW = wide ? tw(hint, { size: 9.5, mono: true, track: 0.06 }) + 14 : 0
-  const tags = chipRow(pr.tags, { x: p, y: y - 10, maxW: inner - hintW, size: 9.5, h: 18, pad: 7 })
+  const tags = chipRow(pr.tags, { x: p, y: y - 10, maxW: inner, gap: 5, size: 9, h: 17, pad: 6 })
   b += tags.svg
-  if (wide) {
-    b += text(hint, { x: W - p - 12, y, size: 9.5, mono: true, track: 0.06, fill: C.dim, anchor: 'end' })
-    b += text('>', { x: W - p, y, size: 9.5, mono: true, w: 600, track: 0, fill: C.accent, anchor: 'end', cls: 'drift' })
-  }
-  y += 12
+  y += 22
+
+  b += hair(p, y - 14, inner)
+  b += text(pr.when, { x: p, y, size: 9, mono: true, track: 0.04, fill: C.dim })
+  b += text('View the repo', { x: W - p - 11, y, size: 9, mono: true, track: 0.06, fill: C.mute, anchor: 'end' })
+  b += text('>', { x: W - p, y, size: 9, mono: true, w: 600, fill: C.accent, anchor: 'end', cls: 'drift' })
+  y += 6
 
   const H = Math.ceil(y + p - 6)
   return svg(W, H, shell(W, H, { glow: n % 2 ? 'tr' : 'bl' }) + b,
-    `${pr.name}, ${pr.kind}, ${pr.when}. ${pr.one} ${pr.wins.join('. ')}. Built with ${pr.tags.join(', ')}.`)
+    `${pr.name}, ${pr.kind}, ${pr.when}. ${pr.one} ${pr.wins.join('. ')}. Built with ${pr.tags.join(', ')}. Links to the repository.`)
 }
 
 function workHead(W) {
@@ -260,10 +262,7 @@ write('hero.svg', hero(D))
 write('m-hero.svg', hero(M))
 write('work-head.svg', workHead(D))
 write('m-work-head.svg', workHead(M))
-projects.forEach((pr, i) => {
-  write(`work-${i + 1}.svg`, workCard(D, pr, i + 1))
-  write(`m-work-${i + 1}.svg`, workCard(M, pr, i + 1))
-})
+projects.forEach((pr, i) => write(`work-${i + 1}.svg`, workCard(pr, i + 1)))
 write('work-foot.svg', workFoot(D))
 write('m-work-foot.svg', workFoot(M))
 write('research.svg', researchCard(D))

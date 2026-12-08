@@ -15,25 +15,9 @@
   <img src="assets/work-head.svg" width="680" alt="Selected work. Click a card for its repository." />
 </picture>
 
-<a href="https://github.com/TahsanX/Territory-Runner"><picture>
-  <source media="(max-width: 640px)" srcset="assets/m-work-1.svg" />
-  <img src="assets/work-1.svg" width="680" alt="Territory Runner, Android, December 2026. Close a GPS loop, own the ground inside it; overlaps change hands in PostGIS. 20 times fewer database round trips, 1,800 GPS fixes into 90 batched queries. About 50 ms server-side capture; viewport reads 10 rows or 1.2 KB, not the table. Zero area drift, capture and steal settle in one locked transaction. Built with Node, Express, PostGIS, Supabase and Expo." />
-</picture></a>
+<a href="https://github.com/TahsanX/Territory-Runner"><img src="assets/work-1.svg" width="334" alt="Territory Runner, Android, December 2026. Close a GPS loop, own the ground inside it; overlaps change hands in PostGIS. 20 times fewer database round trips: 1,800 GPS fixes into 90 batched queries. About 50 ms server-side capture; viewport reads 10 rows or 1.2 KB, not the table. Zero area drift: capture and steal settle in one locked transaction. Built with Node, Express, PostGIS, Supabase and Expo. Links to the repository." /></a> <a href="https://github.com/TahsanX/AeroShare"><img src="assets/work-2.svg" width="334" alt="AeroShare, live, December 2026. Account-free file sharing where the app server never touches the bytes. About 3 times faster repeat downloads from signed URLs cached in Redis, failing open. About 1.5 times faster large uploads: 8 MB parts, 3 in parallel, backoff retries. 218 trillion Base62 links; 50 concurrent uploads held at a 90 percent success rate. Built with Next.js 16, React 19, TypeScript and Upstash Redis. Links to the repository." /></a>
 
-<a href="https://github.com/TahsanX/AeroShare"><picture>
-  <source media="(max-width: 640px)" srcset="assets/m-work-2.svg" />
-  <img src="assets/work-2.svg" width="680" alt="AeroShare, live, December 2026. Account-free file sharing where the app server never touches the bytes. About 3 times faster repeat downloads from signed URLs cached in Redis, failing open. About 1.5 times faster large uploads with 8 MB parts, 3 in parallel and backoff retries. 218 trillion Base62 links; 50 concurrent uploads held at a 90 percent success rate. Built with Next.js 16, React 19, TypeScript and Upstash Redis." />
-</picture></a>
-
-<a href="https://github.com/TahsanX/ScrollWise"><picture>
-  <source media="(max-width: 640px)" srcset="assets/m-work-3.svg" />
-  <img src="assets/work-3.svg" width="680" alt="ScrollWise, Android, December 2026. Counts the short-form videos you scroll past, entirely on the device. Detection was rebuilt after the first build measured under 30 percent accuracy on a device. One label hash plus a 30-minute window kills rewatches, bounce-backs and profiles. Five feeds, zero network calls; the APK ships with no INTERNET permission. Built with Kotlin, Android, an Expo module and Room." />
-</picture></a>
-
-<a href="https://github.com/TahsanX/Assignment6"><picture>
-  <source media="(max-width: 640px)" srcset="assets/m-work-4.svg" />
-  <img src="assets/work-4.svg" width="680" alt="CodeAssess, live, November 2026. Timed MCQ, written and coding assessments for hiring, across three roles. Exactly one live attempt per candidate, enforced by a partial unique index and SELECT FOR UPDATE. Server-side deadlines, auto-graded lazily with a 5 second grace; submit is idempotent. Publishing is settled by Stripe's signed webhook, audited in the same transaction. Built with Next.js 16, Express, Prisma, PostgreSQL and Stripe." />
-</picture></a>
+<a href="https://github.com/TahsanX/ScrollWise"><img src="assets/work-3.svg" width="334" alt="ScrollWise, Android, December 2026. Counts the short-form videos you scroll past, entirely on the device. Detection was rebuilt after the first build measured under 30 percent on a device. One label hash plus a 30-minute window kills rewatches, bounce-backs and profiles. Five feeds, zero network calls: the APK ships with no INTERNET permission. Built with Kotlin, Android, an Expo module and Room. Links to the repository." /></a> <a href="https://github.com/TahsanX/Assignment6"><img src="assets/work-4.svg" width="334" alt="CodeAssess, live, November 2026. Timed MCQ, written and coding assessments for hiring, across three roles. Exactly one live attempt per candidate, enforced by a partial unique index and SELECT FOR UPDATE. Server-side deadlines, auto-graded lazily with a 5 second grace; submit is idempotent. Publishing is settled by Stripe's signed webhook, audited in the same transaction. Built with Next.js 16, Express, Prisma, PostgreSQL and Stripe. Links to the repository." /></a>
 
 <sub>
 Live: <a href="https://territory-runner.tahsan.tech/">Territory Runner</a> ·
