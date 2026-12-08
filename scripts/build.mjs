@@ -35,19 +35,19 @@ function hero(W) {
   b += text(me.name, { x: p, y: y + big * 0.74, size: big, d: true, track: 0.005, fill: C.text })
   y += big * 0.74 + 20
 
-  const tag = para(me.tag, { x: p, y, maxW: col, size: wide ? 13.5 : 13, w: 500, fill: C.accent, lh: 1.45 })
+  const tag = para(me.tag, { x: p, y, maxW: col, size: wide ? 15 : 14, w: 500, fill: C.accent, lh: 1.5 })
   b += tag.svg
   y += tag.height + 24
 
-  const bl = para(me.blurb, { x: p, y, maxW: col, size: wide ? 12.5 : 12, fill: C.mute, lh: 1.6 })
+  const bl = para(me.blurb, { x: p, y, maxW: col, size: wide ? 14 : 13, fill: C.mute, lh: 1.65 })
   b += bl.svg
   y += bl.height + 26
 
   b += hair(p, y - 12, col)
   me.facts.forEach((f, i) => {
-    b += text(f, { x: p, y: y + 10 + i * 17, size: 10, mono: true, track: 0.04, fill: C.dim })
+    b += text(f, { x: p, y: y + 12 + i * 20, size: 11.5, w: 500, track: 0.01, fill: C.dim })
   })
-  y += 10 + me.facts.length * 17
+  y += 12 + me.facts.length * 20
 
   const H = Math.ceil(Math.max(y + p - 8, wide ? cardH + p * 2 : y + p + cardH + 10))
   const cx = wide ? W - p - cardW : (W - cardW) / 2
@@ -78,41 +78,43 @@ function workCard(pr, n, minH = 0) {
   let y = p + 16
   let b = ''
 
-  b += text(String(n).padStart(2, '0'), { x: p, y, size: 10.5, mono: true, w: 600, track: 0.06, fill: C.accent })
-  b += text(pr.name, { x: p + 25, y: y + 1, size: 15, w: 700, track: -0.005 })
-  const kw = tw(pr.kind.toUpperCase(), { size: 8.5, mono: true, track: 0.08 })
-  b += rect(W - p - kw - 14, y - 11, kw + 14, 17, { rx: 8.5, fill: C.accent, op: 0.1 })
-  b += text(pr.kind.toUpperCase(), { x: W - p - 7, y, size: 8.5, mono: true, w: 500, track: 0.08, fill: C.accent, anchor: 'end' })
-  y += 19
+  b += text(String(n).padStart(2, '0'), { x: p, y, size: 11.5, mono: true, w: 600, track: 0.06, fill: C.accent })
+  b += text(pr.name, { x: p + 29, y: y + 1, size: 17, w: 700, track: -0.005 })
+  const kw = tw(pr.kind.toUpperCase(), { size: 9.5, w: 600, track: 0.08 })
+  b += rect(W - p - kw - 16, y - 12, kw + 16, 19, { rx: 9.5, fill: C.accent, op: 0.1 })
+  b += text(pr.kind.toUpperCase(), { x: W - p - 8, y, size: 9.5, w: 600, track: 0.08, fill: C.accent, anchor: 'end' })
+  y += 21
 
-  const one = para(pr.one, { x: p, y, maxW: inner, size: 11, fill: C.mute, lh: 1.5 })
+  const one = para(pr.one, { x: p, y, maxW: inner, size: 12.5, fill: C.mute, lh: 1.55 })
   b += one.svg
   y += one.height + 18
 
   // The measured results, one per line, each led by an accent tick.
   pr.wins.forEach((w) => {
-    const l = para(w, { x: p + 11, y, maxW: inner - 11, size: 10.5, fill: C.text, op: 0.82, lh: 1.5 })
-    b += rect(p + 1, y - 7.5, 2, 8 + l.height, { fill: C.accent, op: 0.75 })
+    const l = para(w, { x: p + 13, y, maxW: inner - 13, size: 12, fill: C.text, op: 0.84, lh: 1.55 })
+    b += rect(p + 1, y - 8.5, 2, 9 + l.height, { fill: C.accent, op: 0.75 })
     b += l.svg
-    y += l.height + 15
+    y += l.height + 17
   })
   y += 3
 
-  const tags = chipRow(pr.tags, { x: p, y: y - 10, maxW: inner, gap: 5, size: 9, h: 17, pad: 6 })
+  const tags = chipWrap(pr.tags.map((t) => [t]), {
+    x: p, y: y - 10, maxW: inner, gap: 6, rowGap: 6, size: 10.5, h: 21, pad: 9, fill: C.mute,
+  })
   b += tags.svg
-  y += 22
+  y += tags.height + 24
 
   // The footer is pinned to the floor so four cards of different lengths can
   // share one height and line up in a two-column grid. Its own band has to be
   // part of the natural height, or on the tallest card the rule lands on the
   // tags instead of under them.
-  const FOOT = 22
+  const FOOT = 24
   const H = Math.ceil(Math.max(y + FOOT + p - 6, minH))
   const fy = H - p - 3
   b += hair(p, fy - 14, inner)
-  b += text(pr.when, { x: p, y: fy, size: 9, mono: true, track: 0.04, fill: C.dim })
-  b += text('View the repo', { x: W - p - 11, y: fy, size: 9, mono: true, track: 0.06, fill: C.mute, anchor: 'end' })
-  b += text('>', { x: W - p, y: fy, size: 9, mono: true, w: 600, fill: C.accent, anchor: 'end', cls: 'drift' })
+  b += text(pr.when, { x: p, y: fy, size: 11, w: 500, track: 0.01, fill: C.dim })
+  b += text('View the repo', { x: W - p - 13, y: fy, size: 11, w: 500, track: 0.01, fill: C.mute, anchor: 'end' })
+  b += text('>', { x: W - p, y: fy, size: 11, mono: true, w: 600, fill: C.accent, anchor: 'end', cls: 'drift' })
   return svg(W, H, shell(W, H, { glow: n % 2 ? 'tr' : 'bl' }) + b,
     `${pr.name}, ${pr.kind}, ${pr.when}. ${pr.one} ${pr.wins.join('. ')}. Built with ${pr.tags.join(', ')}. Links to the repository.`)
 }
@@ -120,10 +122,10 @@ function workCard(pr, n, minH = 0) {
 function workHead(W) {
   const p = PAD(W)
   const wide = wideQ(W)
-  const H = wide ? 46 : 64
+  const H = wide ? 50 : 68
   let b = eyebrow('Selected work', { x: p, y: 26 })
   const note = wide ? 'tahsan.tech · click a card for its repo' : 'click a card for its repo'
-  b += text(note, { x: wide ? W - p : p, y: wide ? 26 : 50, size: 10, mono: true, track: 0.03, fill: C.dim, anchor: wide ? 'end' : 'start' })
+  b += text(note, { x: wide ? W - p : p, y: wide ? 27 : 52, size: 11.5, w: 500, track: 0.01, fill: C.dim, anchor: wide ? 'end' : 'start' })
   return svg(W, H, b, 'Selected work. Click a card for its repository.')
 }
 
@@ -142,14 +144,14 @@ function researchCard(W) {
 
   research.forEach((r, i) => {
     if (i) b += hair(p, y - 16, inner)
-    b += rect(p, y - 9, 2, 12, { fill: C.accent })
-    const t = para(r.title, { x: p + 12, y, maxW: inner - 12, size: 12, w: 600, lh: 1.45 })
+    b += rect(p, y - 10, 2, 15, { fill: C.accent })
+    const t = para(r.title, { x: p + 14, y, maxW: inner - 14, size: 13.5, w: 600, lh: 1.5 })
     b += t.svg
-    y += t.height + 17
-    b += text(r.venue, { x: p + 12, y, size: 10, mono: true, track: 0.03, fill: C.accent })
-    y += 15
-    b += text(r.meta, { x: p + 12, y, size: 10, mono: true, track: 0.03, fill: C.dim })
-    y += 32
+    y += t.height + 20
+    b += text(r.venue, { x: p + 14, y, size: 11.5, w: 500, track: 0.01, fill: C.accent })
+    y += 18
+    b += text(r.meta, { x: p + 14, y, size: 11.5, w: 400, track: 0.01, fill: C.dim })
+    y += 36
   })
 
   y += 10
@@ -163,12 +165,12 @@ function researchCard(W) {
     const colN = wide ? i % 2 : 0
     const row = wide ? Math.floor(i / 2) : i
     const x = p + colN * (cw + 10)
-    const yy = y + row * 50
-    b += rect(x, yy, cw, 42, { rx: 10, fill: C.panel, stroke: C.line })
-    b += text(a.title, { x: x + 12, y: yy + 18, size: 11, w: 600 })
-    b += text(a.detail, { x: x + 12, y: yy + 32, size: 9.5, mono: true, track: 0.03, fill: C.accent })
+    const yy = y + row * 58
+    b += rect(x, yy, cw, 50, { rx: 10, fill: C.panel, stroke: C.line })
+    b += text(a.title, { x: x + 14, y: yy + 21, size: 12.5, w: 600 })
+    b += text(a.detail, { x: x + 14, y: yy + 38, size: 11.5, w: 500, track: 0.01, fill: C.accent })
   })
-  y += (wide ? Math.ceil(awards.length / 2) : awards.length) * 50 - 8
+  y += (wide ? Math.ceil(awards.length / 2) : awards.length) * 58 - 8
 
   const H = Math.ceil(y + p)
   return svg(W, H, shell(W, H, { glow: 'tr' }) + b,
@@ -191,11 +193,11 @@ function pathCard(W) {
   // has no logo to show, and the group headings only mean something with the
   // labels under them.
   stack.forEach((g, i) => {
-    b += text(g.group.toUpperCase(), { x: p, y, size: 9, mono: true, w: 500, track: 0.1, fill: C.dim })
-    y += 12
-    const row = chipWrap(g.items, { x: p, y, maxW: inner, gap: 6, rowGap: 7 })
+    b += text(g.group.toUpperCase(), { x: p, y, size: 10.5, w: 600, track: 0.08, fill: C.dim })
+    y += 15
+    const row = chipWrap(g.items, { x: p, y, maxW: inner })
     b += row.svg
-    y += row.height + (i < stack.length - 1 ? 16 : 0)
+    y += row.height + (i < stack.length - 1 ? 18 : 0)
   })
 
   y += 30
@@ -207,15 +209,15 @@ function pathCard(W) {
   const dots = []
   journey.forEach((j, i) => {
     dots.push(y - 4)
-    b += text(j.head, { x: p + 24, y, size: 12, w: 700 })
-    b += text(j.when, { x: W - p, y, size: 9.5, mono: true, track: 0.03, fill: C.dim, anchor: 'end' })
-    y += 16
-    b += text(j.sub, { x: p + 24, y, size: 10.5, fill: C.mute })
-    y += 16
+    b += text(j.head, { x: p + 26, y, size: 13.5, w: 700 })
+    b += text(j.when, { x: W - p, y, size: 11.5, w: 500, track: 0.01, fill: C.dim, anchor: 'end' })
+    y += 19
+    b += text(j.sub, { x: p + 26, y, size: 12, fill: C.mute })
+    y += 19
     if (j.note) {
-      const n = para(j.note, { x: p + 24, y, maxW: inner - 24, size: 10, fill: C.dim, lh: 1.5 })
+      const n = para(j.note, { x: p + 26, y, maxW: inner - 26, size: 11.5, fill: C.dim, lh: 1.55 })
       b += n.svg
-      y += n.height + 16
+      y += n.height + 18
     }
     y += i < journey.length - 1 ? 12 : 0
   })
@@ -232,13 +234,13 @@ function pathCard(W) {
 
 // ---------------------------------------------------------------- link buttons
 function linkButton(l) {
-  const size = 13
-  const w = Math.round(tw(l.label, { size: 11.5, w: 500 }) + 46)
-  const h = 32
+  const size = 15
+  const w = Math.round(tw(l.label, { size: 13, w: 500 }) + 52)
+  const h = 36
   const b =
-    rect(0.5, 0.5, w - 1, h - 1, { rx: 9, fill: C.panel, stroke: C.line2 }) +
-    icon(l.icon, { x: 13, y: (h - size) / 2, size, fill: C.accent }) +
-    text(l.label, { x: 13 + size + 8, y: h / 2 + 4, size: 11.5, w: 500, fill: C.text })
+    rect(0.5, 0.5, w - 1, h - 1, { rx: 10, fill: C.panel, stroke: C.line2 }) +
+    icon(l.icon, { x: 15, y: (h - size) / 2, size, fill: C.accent }) +
+    text(l.label, { x: 15 + size + 9, y: h / 2 + 4.6, size: 13, w: 500, fill: C.text })
   return svg(w, h, b, l.label)
 }
 

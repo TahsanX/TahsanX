@@ -141,7 +141,7 @@ export function shell(w, h, o = {}) {
 
 // Small uppercase mono label with an accent tick — the section eyebrow.
 export function eyebrow(str, o = {}) {
-  const { x = 0, y = 0, size = 11, track = 0.14, fill = C.accent } = o
+  const { x = 0, y = 0, size = 12, track = 0.14, fill = C.accent } = o
   return (
     rect(x, y - 7, 3, 10, { rx: 1.5, fill: C.accent }) +
     text(str.toUpperCase(), { x: x + 11, y, size, track, mono: true, w: 500, fill })
@@ -150,12 +150,12 @@ export function eyebrow(str, o = {}) {
 
 // Pill used for tech tags.
 export function chip(str, o = {}) {
-  const { x = 0, y = 0, size = 10.5, pad = 8, h = 20, fill = C.mute, bg = C.panel2, stroke = C.line } = o
-  const w = tw(str, { size, mono: true, track: 0.02 }) + pad * 2
+  const { x = 0, y = 0, size = 11.5, pad = 9, h = 22, fill = C.mute, bg = C.panel2, stroke = C.line } = o
+  const w = tw(str, { size, w: 500, track: 0.01 }) + pad * 2
   return {
     svg:
       rect(x, y, w, h, { rx: h / 2, fill: bg, stroke }) +
-      text(str, { x: x + pad, y: y + h / 2 + size * 0.36, size, mono: true, track: 0.02, fill }),
+      text(str, { x: x + pad, y: y + h / 2 + size * 0.36, size, w: 500, track: 0.01, fill }),
     width: w,
   }
 }
@@ -164,19 +164,19 @@ export function chip(str, o = {}) {
 // logo - RAG, LLM, VLM, SFU, Payment Gateway - just drop the mark, so one row
 // still reads as a single set.
 export function techChip(label, ic, o = {}) {
-  const { x = 0, y = 0, size = 9.5, h = 22, pad = 9, gap = 6, is = 12 } = o
+  const { x = 0, y = 0, size = 11.5, h = 26, pad = 11, gap = 7, is = 14, fill = C.text } = o
   const lead = ic ? is + gap : 0
-  const w = pad * 2 + lead + tw(label, { size, mono: true, track: 0.02 })
+  const w = pad * 2 + lead + tw(label, { size, w: 500, track: 0.01 })
   let s = rect(x, y, w, h, { rx: h / 2, fill: C.panel2, stroke: C.line })
   if (ic) s += icon(ic, { x: x + pad, y: y + (h - is) / 2, size: is, fill: C.mute })
-  s += text(label, { x: x + pad + lead, y: y + h / 2 + size * 0.36, size, mono: true, track: 0.02, fill: C.text })
+  s += text(label, { x: x + pad + lead, y: y + h / 2 + size * 0.36, size, w: 500, track: 0.01, fill })
   return { svg: s, width: w }
 }
 
 // Lays techChips left to right and wraps at maxW. Returns the height used so
 // the caller can keep stacking sections under it.
 export function chipWrap(items, o = {}) {
-  const { x = 0, y = 0, gap = 6, rowGap = 7, maxW = 1e9, h = 22, ...rest } = o
+  const { x = 0, y = 0, gap = 7, rowGap = 8, maxW = 1e9, h = 26, ...rest } = o
   let cx = x
   let cy = y
   let out = ''
