@@ -103,8 +103,11 @@ function workCard(pr, n, minH = 0) {
   y += 22
 
   // The footer is pinned to the floor so four cards of different lengths can
-  // share one height and line up in a two-column grid.
-  const H = Math.ceil(Math.max(y + p - 6, minH))
+  // share one height and line up in a two-column grid. Its own band has to be
+  // part of the natural height, or on the tallest card the rule lands on the
+  // tags instead of under them.
+  const FOOT = 22
+  const H = Math.ceil(Math.max(y + FOOT + p - 6, minH))
   const fy = H - p - 3
   b += hair(p, fy - 14, inner)
   b += text(pr.when, { x: p, y: fy, size: 9, mono: true, track: 0.04, fill: C.dim })
