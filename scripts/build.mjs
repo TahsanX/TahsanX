@@ -4,10 +4,10 @@ import path from 'node:path'
 import { C, chipRow, eyebrow, hair, icon, para, rect, shell, svg, text, tw, write } from './lib.mjs'
 import { awards, links, me, path as journey, projects, research, stack, upcoming } from './data.mjs'
 
-// GitHub's profile README column is roughly 700px on a desktop and the full
+// GitHub's profile README column is about 860px on a desktop and the full
 // viewport on a phone, so everything is drawn at one of these two widths
 // rather than being scaled down into illegibility.
-const D = 680
+const D = 840
 const M = 400
 const PAD = (W) => (W > 520 ? 30 : 22)
 const wideQ = (W) => W > 520
@@ -22,7 +22,7 @@ const CARD = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'card.jso
 function hero(W) {
   const p = PAD(W)
   const wide = wideQ(W)
-  const cardW = wide ? 196 : 150
+  const cardW = wide ? 212 : 150
   const cardH = Math.round((cardW * CARD.h) / CARD.w)
   const col = wide ? W - p * 2 - cardW - 26 : W - p * 2
   const big = wide ? 46 : 40
@@ -66,12 +66,12 @@ function hero(W) {
 // Each project is its own file so the README can wrap it in a link: an <img>
 // has no clickable regions inside it.
 // GitHub's sanitiser drops an <a> wrapped around a <picture>, so a linkable
-// card cannot carry a mobile variant. 334 solves it instead: two sit side by
-// side in the desktop README column, and one is close to a phone's full width,
+// card cannot carry a mobile variant. 414 solves it instead: two sit side by
+// side in the desktop README column, and one is about a phone's full width,
 // so the card is never scaled down.
-const WORK_W = 334
+const WORK_W = 414
 
-function workCard(pr, n) {
+function workCard(pr, n, minH = 0) {
   const W = WORK_W
   const p = 18
   const inner = W - p * 2
@@ -102,13 +102,14 @@ function workCard(pr, n) {
   b += tags.svg
   y += 22
 
-  b += hair(p, y - 14, inner)
-  b += text(pr.when, { x: p, y, size: 9, mono: true, track: 0.04, fill: C.dim })
-  b += text('View the repo', { x: W - p - 11, y, size: 9, mono: true, track: 0.06, fill: C.mute, anchor: 'end' })
-  b += text('>', { x: W - p, y, size: 9, mono: true, w: 600, fill: C.accent, anchor: 'end', cls: 'drift' })
-  y += 6
-
-  const H = Math.ceil(y + p - 6)
+  // The footer is pinned to the floor so four cards of different lengths can
+  // share one height and line up in a two-column grid.
+  const H = Math.ceil(Math.max(y + p - 6, minH))
+  const fy = H - p - 3
+  b += hair(p, fy - 14, inner)
+  b += text(pr.when, { x: p, y: fy, size: 9, mono: true, track: 0.04, fill: C.dim })
+  b += text('View the repo', { x: W - p - 11, y: fy, size: 9, mono: true, track: 0.06, fill: C.mute, anchor: 'end' })
+  b += text('>', { x: W - p, y: fy, size: 9, mono: true, w: 600, fill: C.accent, anchor: 'end', cls: 'drift' })
   return svg(W, H, shell(W, H, { glow: n % 2 ? 'tr' : 'bl' }) + b,
     `${pr.name}, ${pr.kind}, ${pr.when}. ${pr.one} ${pr.wins.join('. ')}. Built with ${pr.tags.join(', ')}. Links to the repository.`)
 }
@@ -262,7 +263,9 @@ write('hero.svg', hero(D))
 write('m-hero.svg', hero(M))
 write('work-head.svg', workHead(D))
 write('m-work-head.svg', workHead(M))
-projects.forEach((pr, i) => write(`work-${i + 1}.svg`, workCard(pr, i + 1)))
+// One pass to find the tallest card, a second to draw them all that tall.
+const workH = Math.max(...projects.map((pr, i) => +/height="(\d+)"/.exec(workCard(pr, i + 1))[1]))
+projects.forEach((pr, i) => write(`work-${i + 1}.svg`, workCard(pr, i + 1, workH)))
 write('work-foot.svg', workFoot(D))
 write('m-work-foot.svg', workFoot(M))
 write('research.svg', researchCard(D))
