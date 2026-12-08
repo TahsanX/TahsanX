@@ -22,11 +22,6 @@
 <sub>Live: <a href="https://territory-runner.tahsan.tech/">Territory Runner</a> / <a href="https://aeroshare.tahsan.tech/">AeroShare</a> / <a href="https://codeassess.tahsan.tech/">CodeAssess</a> / <a href="https://expo.dev/artifacts/eas/zuKCUPPoRj3k4Bo9KWP_2oqPcDtG2xF2bNz39mG96lg.apk">ScrollWise APK</a></sub>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/m-work-foot.svg" />
-  <img src="assets/work-foot.svg" width="840" alt="In development: NightOwl, safety-first navigation scored by open activity; and QLoRA fine-tuning via distillation, teacher traces first, adapters second." />
-</picture>
-
-<picture>
   <source media="(max-width: 640px)" srcset="assets/m-research.svg" />
   <img src="assets/research.svg" width="840" alt="Research: Modality-Conditioned Ensembles and Zero-Shot Cross-Encoder Reranking for Relation Classification Between Astronomy-Paper Objects, published at WASP at AACL-IJCNLP 2026, ACL Anthology pages 112 to 121; and Uncertainty-Aware and Explainable Thyroid Nodule Segmentation with a Boundary-Field EfficientNet, accepted at ICCIT 2026, to appear in IEEE Xplore. Achievements: top 20 of 420 teams at BUET CSE FEST 2024 Hackathon, 6th place at the WASP 2026 Datathon, top 25 at BUP Hackathon 2026, top 50 at SUST Hackathon 2026." />
 </picture>

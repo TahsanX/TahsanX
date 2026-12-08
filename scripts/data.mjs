@@ -77,12 +77,6 @@ export const projects = [
   },
 ]
 
-// Listed on the site as upcoming / in development.
-export const upcoming = [
-  { name: 'NightOwl', note: 'safety-first navigation scored by open activity' },
-  { name: 'QLoRA fine-tuning via distillation', note: 'teacher traces first, adapters second' },
-]
-
 export const research = [
   {
     title:

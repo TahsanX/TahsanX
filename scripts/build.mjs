@@ -2,7 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { C, chipRow, eyebrow, hair, icon, para, rect, shell, svg, text, tw, write } from './lib.mjs'
-import { awards, links, me, path as journey, projects, research, stack, upcoming } from './data.mjs'
+import { awards, links, me, path as journey, projects, research, stack } from './data.mjs'
 
 // GitHub's profile README column is about 860px on a desktop and the full
 // viewport on a phone, so everything is drawn at one of these two widths
@@ -122,23 +122,6 @@ function workHead(W) {
   const note = wide ? 'tahsan.tech · click a card for its repo' : 'click a card for its repo'
   b += text(note, { x: wide ? W - p : p, y: wide ? 26 : 50, size: 10, mono: true, track: 0.03, fill: C.dim, anchor: wide ? 'end' : 'start' })
   return svg(W, H, b, 'Selected work. Click a card for its repository.')
-}
-
-function workFoot(W) {
-  const p = PAD(W)
-  const wide = wideQ(W)
-  let y = 22
-  let b = text('IN DEVELOPMENT', { x: p, y, size: 9.5, mono: true, w: 500, track: 0.1, fill: C.dim })
-  let x = wide ? p + 124 : p
-  if (!wide) y += 20
-  upcoming.forEach((u, i) => {
-    if (wide && i) x += 20
-    if (!wide && i) y += 18
-    b += rect(x, y - 7.5, 5, 5, { rx: 2.5, fill: C.accent, op: 0.7 })
-    b += text(u.name, { x: x + 12, y, size: 11, w: 600, fill: C.mute })
-    x += 12 + tw(u.name, { size: 11, w: 600 })
-  })
-  return svg(W, y + 14, b, `In development: ${upcoming.map((u) => `${u.name}, ${u.note}`).join('; ')}.`)
 }
 
 // ---------------------------------------------------------------- research + awards
@@ -266,8 +249,6 @@ write('m-work-head.svg', workHead(M))
 // One pass to find the tallest card, a second to draw them all that tall.
 const workH = Math.max(...projects.map((pr, i) => +/height="(\d+)"/.exec(workCard(pr, i + 1))[1]))
 projects.forEach((pr, i) => write(`work-${i + 1}.svg`, workCard(pr, i + 1, workH)))
-write('work-foot.svg', workFoot(D))
-write('m-work-foot.svg', workFoot(M))
 write('research.svg', researchCard(D))
 write('m-research.svg', researchCard(M))
 write('path.svg', pathCard(D))
