@@ -25,6 +25,6 @@
 </picture>
 
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/m-path.svg" />
-  <img src="assets/path.svg" width="840" alt="Stack: TypeScript, React, Next.js, Node, Express, Expo, Kotlin; PostgreSQL, Supabase, Prisma, Redis, MongoDB, Docker; Python, PyTorch, LangChain, OpenCV, FastAPI. Path: backend developer at Cyenetic-Solution from September to November 2026, 95 endpoints across 15 modules on a Fastify and TypeScript backend; industrial attachment at Pathao from February to March 2026; B.Sc. in Computer Science and Engineering at RUET, 2023 to 2027." />
+  <source media="(max-width: 640px)" srcset="assets/m-path.svg?v=2" />
+  <img src="assets/path.svg?v=2" width="840" alt="Stack: Development and frameworks - React, React Native, Next.js, Node.js, Express.js, FastAPI, Prisma ORM; programming and communication - WebRTC, WebSocket, Git; AI, LLM and agentic systems - LangChain, LangGraph, MCP, RAG, LLM, VLM; ML and computer vision - PyTorch, TensorFlow, OpenCV, YOLO; backend and database - PostgreSQL, SFU, Payment Gateway; DevOps and infrastructure - Docker, Kubernetes. Path: backend developer at Cyenetic-Solution from September to November 2026, 95 endpoints across 15 modules on a Fastify and TypeScript backend; industrial attachment at Pathao from February to March 2026; B.Sc. in Computer Science and Engineering at RUET, 2023 to 2027." />
 </picture>

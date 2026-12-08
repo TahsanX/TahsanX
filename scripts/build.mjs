@@ -1,7 +1,7 @@
 // Generates every SVG in ../assets. Run: npm run build
 import fs from 'node:fs'
 import path from 'node:path'
-import { C, chipRow, eyebrow, hair, icon, para, rect, shell, svg, text, tw, write } from './lib.mjs'
+import { C, chipRow, chipWrap, eyebrow, hair, icon, para, rect, shell, svg, text, tw, write } from './lib.mjs'
 import { awards, links, me, path as journey, projects, research, stack } from './data.mjs'
 
 // GitHub's profile README column is about 860px on a desktop and the full
@@ -187,19 +187,18 @@ function pathCard(W) {
   b += eyebrow('Stack', { x: p, y })
   y += 26
 
-  stack.forEach((g) => {
-    b += text(g.group.toUpperCase(), { x: p, y: y + 12, size: 9.5, mono: true, w: 500, track: 0.1, fill: C.dim })
-    let x = p + (wide ? 56 : 0)
-    const yy = wide ? y : y + 20
-    g.items.forEach((it) => {
-      b += rect(x, yy, 28, 28, { rx: 8, fill: C.panel, stroke: C.line })
-      b += icon(it, { x: x + 6, y: yy + 6, size: 16, fill: C.mute })
-      x += 34
-    })
-    y = yy + 40
+  // Named chips, not bare logos: half of what is on the site - RAG, VLM, SFU -
+  // has no logo to show, and the group headings only mean something with the
+  // labels under them.
+  stack.forEach((g, i) => {
+    b += text(g.group.toUpperCase(), { x: p, y, size: 9, mono: true, w: 500, track: 0.1, fill: C.dim })
+    y += 12
+    const row = chipWrap(g.items, { x: p, y, maxW: inner, gap: 6, rowGap: 7 })
+    b += row.svg
+    y += row.height + (i < stack.length - 1 ? 16 : 0)
   })
 
-  y += 16
+  y += 30
   b += eyebrow('Path', { x: p, y })
   y += 24
   b += hair(p, y, inner)
@@ -227,7 +226,7 @@ function pathCard(W) {
 
   const H = Math.ceil(y + p - 10)
   return svg(W, H, shell(W, H, { glow: 'bl' }) + b,
-    `Stack: ${stack.map((g) => `${g.group} — ${g.items.join(', ')}`).join('; ')}. Path: ${journey
+    `Stack: ${stack.map((g) => `${g.group} — ${g.items.map((it) => it[0]).join(', ')}`).join('; ')}. Path: ${journey
       .map((j) => `${j.head}, ${j.sub}, ${j.when}. ${j.note}`).join(' ')}`)
 }
 

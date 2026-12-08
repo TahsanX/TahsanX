@@ -106,8 +106,33 @@ export const path = [
   { head: 'RUET', sub: 'B.Sc. in Computer Science & Engineering', when: '2023 — 2027', note: '' },
 ]
 
+// The Tools section on tahsan.tech, group for group and in the same order.
+// [label, icon] - the icon is left off for anything that owns no logo.
 export const stack = [
-  { group: 'Build', items: ['typescript', 'react', 'nextdotjs', 'nodedotjs', 'express', 'expo', 'kotlin'] },
-  { group: 'Data', items: ['postgresql', 'supabase', 'prisma', 'redis', 'mongodb', 'docker'] },
-  { group: 'AI', items: ['python', 'pytorch', 'langchain', 'opencv', 'fastapi'] },
+  {
+    group: 'Development & Frameworks',
+    items: [['React', 'react'], ['React Native', 'react'], ['Next.js', 'nextdotjs'], ['Node.js', 'nodedotjs'],
+      ['Express.js', 'express'], ['FastAPI', 'fastapi'], ['Prisma ORM', 'prisma']],
+  },
+  {
+    group: 'Programming & Communication',
+    items: [['WebRTC', 'webrtc'], ['WebSocket', 'websocket'], ['Git', 'git']],
+  },
+  {
+    group: 'AI, LLM & Agentic Systems',
+    items: [['LangChain', 'langchain'], ['LangGraph', 'langgraph'], ['MCP', 'mcp'], ['RAG'], ['LLM'], ['VLM']],
+  },
+  {
+    group: 'ML & Computer Vision',
+    items: [['PyTorch', 'pytorch'], ['TensorFlow', 'tensorflow'], ['OpenCV', 'opencv'], ['YOLO', 'yolo']],
+  },
+  {
+    group: 'Backend & Database',
+    items: [['PostgreSQL', 'postgresql'], ['SFU'], ['Payment Gateway']],
+  },
+  {
+    group: 'DevOps & Infrastructure',
+    items: [['Docker', 'docker'], ['Kubernetes', 'kubernetes']],
+  },
 ]
+

@@ -160,6 +160,39 @@ export function chip(str, o = {}) {
   }
 }
 
+// A chip with an optional brand mark in front of the label. Items that own no
+// logo - RAG, LLM, VLM, SFU, Payment Gateway - just drop the mark, so one row
+// still reads as a single set.
+export function techChip(label, ic, o = {}) {
+  const { x = 0, y = 0, size = 9.5, h = 22, pad = 9, gap = 6, is = 12 } = o
+  const lead = ic ? is + gap : 0
+  const w = pad * 2 + lead + tw(label, { size, mono: true, track: 0.02 })
+  let s = rect(x, y, w, h, { rx: h / 2, fill: C.panel2, stroke: C.line })
+  if (ic) s += icon(ic, { x: x + pad, y: y + (h - is) / 2, size: is, fill: C.mute })
+  s += text(label, { x: x + pad + lead, y: y + h / 2 + size * 0.36, size, mono: true, track: 0.02, fill: C.text })
+  return { svg: s, width: w }
+}
+
+// Lays techChips left to right and wraps at maxW. Returns the height used so
+// the caller can keep stacking sections under it.
+export function chipWrap(items, o = {}) {
+  const { x = 0, y = 0, gap = 6, rowGap = 7, maxW = 1e9, h = 22, ...rest } = o
+  let cx = x
+  let cy = y
+  let out = ''
+  for (const [label, ic] of items) {
+    let c = techChip(label, ic, { ...rest, h, x: cx, y: cy })
+    if (cx > x && cx + c.width > x + maxW) {
+      cx = x
+      cy += h + rowGap
+      c = techChip(label, ic, { ...rest, h, x: cx, y: cy })
+    }
+    out += c.svg
+    cx += c.width + gap
+  }
+  return { svg: out, height: cy + h - y }
+}
+
 export function chipRow(items, o = {}) {
   const { x = 0, y = 0, gap = 6, maxW = 1e9, ...rest } = o
   let cx = x
@@ -182,6 +215,9 @@ const ICON = {
   pytorch: 'siPytorch', opencv: 'siOpencv', fastapi: 'siFastapi', langchain: 'siLangchain',
   express: 'siExpress', tailwindcss: 'siTailwindcss', mongodb: 'siMongodb', git: 'siGit',
   cplusplus: 'siCplusplus', postgis: 'siPostgresql', vercel: 'siVercel', stripe: 'siStripe',
+  webrtc: 'siWebrtc', websocket: 'siSocketdotio', langgraph: 'siLanggraph',
+  mcp: 'siModelcontextprotocol', tensorflow: 'siTensorflow', yolo: 'siUltralytics',
+  kubernetes: 'siKubernetes',
 }
 // simple-icons dropped LinkedIn's mark, so this one is drawn here on the same
 // 24x24 grid: the stem, the dot, and the n.
