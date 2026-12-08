@@ -6,13 +6,13 @@ export const me = {
   name: 'TAHSAN ZAHID',
   role: 'Software Engineer',
   tag: 'Backend, geospatial systems and on-device apps — plus the LLM pipelines around them.',
-  blurb:
-    'I ship React Native + Kotlin apps people open twice, build with Next.js until it feels instant, and push the hard parts down into Postgres instead of the server.',
+  blurb: 'React Native and Kotlin apps people open twice, Next.js that feels instant, and the hard parts pushed down into Postgres.',
   location: 'Dhaka, Bangladesh',
-  edu: 'B.Sc. CSE · RUET · 2023—2027',
+  facts: ['B.Sc. CSE \u00b7 RUET \u00b7 2023\u20142027', '200+ LeetCode solved', '2 papers \u00b7 AACL-IJCNLP, ICCIT'],
 }
 
 export const links = [
+  { label: 'tahsan.tech', icon: 'website', href: 'https://www.tahsan.tech/' },
   { label: 'Email', icon: 'gmail', href: 'mailto:tahsanzahid17@gmail.com' },
   { label: 'GitHub', icon: 'github', href: 'https://github.com/TahsanX' },
   { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/tahsan-zahid/' },
@@ -20,38 +20,59 @@ export const links = [
   { label: 'Kaggle', icon: 'kaggle', href: 'https://www.kaggle.com/tahsanzahid' },
 ]
 
-// Only the work that is on tahsan.tech, in the order the site lists it.
+// Only the work that is on tahsan.tech. Every line is a measured result taken
+// from that project's own README, shortest form first.
 export const projects = [
   {
     name: 'Territory Runner',
     when: 'Dec 2026',
     kind: 'Android',
-    desc: 'Close a GPS loop and the ground inside it is yours; run over someone else’s and you take the overlap. Capture and steal are one PostGIS transaction, and a stored invariant re-checks every area after each run: zero drift.',
-    stat: '1,800 GPS fixes batched into 90 queries · ~50 ms capture',
+    href: 'https://github.com/TahsanX/Territory-Runner',
+    one: 'Close a GPS loop, own the ground inside it — overlaps change hands in PostGIS.',
+    wins: [
+      '20× fewer DB round trips — 1,800 GPS fixes into 90 batched queries',
+      '~50 ms server-side capture; viewport reads 10 rows / 1.2 KB, not the table',
+      'Zero area drift — capture and steal settle in one locked transaction',
+    ],
     tags: ['Node', 'Express', 'PostGIS', 'Supabase', 'Expo'],
   },
   {
     name: 'AeroShare',
     when: 'Dec 2026',
     kind: 'Live',
-    desc: 'Drop a file, get a short link, share it — no account, and links expire. The app server never touches the bytes: the browser PUTs straight to storage with presigned URLs, 8 MB parts, 3 in parallel.',
-    stat: 'Redis-cached downloads ~3× faster · 218T link space',
+    href: 'https://github.com/TahsanX/AeroShare',
+    one: 'Account-free file sharing where the app server never touches the bytes.',
+    wins: [
+      '~3× faster repeat downloads — signed URLs cached in Redis, failing open',
+      '~1.5× faster large uploads — 8 MB parts, 3 in parallel, backoff retries',
+      '218T Base62 links; 50 concurrent uploads held at a 90% success rate',
+    ],
     tags: ['Next.js 16', 'React 19', 'TypeScript', 'Upstash Redis'],
   },
   {
     name: 'ScrollWise',
     when: 'Dec 2026',
     kind: 'Android',
-    desc: 'Counts the short-form videos you scroll past across five feeds and puts the number where you cannot avoid it. Each reel is reduced to a hash of its labels, so a rewatch or a ticking like count is still the same reel.',
-    stat: 'Kotlin owns detection and Room storage · no INTERNET permission',
+    href: 'https://github.com/TahsanX/ScrollWise',
+    one: 'Counts the short-form videos you scroll past, entirely on the device.',
+    wins: [
+      'Rebuilt detection after the first build measured under 30% on a device',
+      'One label hash + a 30-min window kills rewatches, bounce-backs and profiles',
+      '5 feeds, 0 network calls — the APK ships with no INTERNET permission',
+    ],
     tags: ['Kotlin', 'Android', 'Expo Module', 'Room'],
   },
   {
     name: 'CodeAssess',
     when: 'Nov 2026',
     kind: 'Live',
-    desc: 'Timed MCQ, written and coding assessments for hiring. A partial unique index permits exactly one in-progress attempt per candidate, deadlines live server-side, and publishing is settled by Stripe’s signed webhook rather than the browser redirect.',
-    stat: 'Three roles, idempotent submit / expire / settle',
+    href: 'https://github.com/TahsanX/Assignment6',
+    one: 'Timed MCQ, written and coding assessments for hiring, across three roles.',
+    wins: [
+      'Exactly 1 live attempt per candidate — partial unique index + SELECT … FOR UPDATE',
+      'Server-side deadlines, auto-graded lazily with a 5 s grace; submit is idempotent',
+      'Publishing settled by Stripe’s signed webhook, audited in the same transaction',
+    ],
     tags: ['Next.js 16', 'Express', 'Prisma', 'PostgreSQL', 'Stripe'],
   },
 ]

@@ -10,17 +10,17 @@ import * as si from 'simple-icons'
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 export const OUT = path.join(HERE, '..', 'assets')
 
-// tahsan.tech's own tokens: one ink, one accent. No second hue anywhere.
+// One ink, one accent. Never introduce a second hue.
 export const C = {
-  bg: '#0A0A0A',
-  panel: '#121315',
-  panel2: '#17181B',
-  line: '#242629',
-  line2: '#303338',
-  text: '#F2F2F2',
-  mute: '#9AA0A6',
-  dim: '#64696F',
-  accent: '#FF5C00',
+  bg: '#0B0C0E',
+  panel: '#111316',
+  panel2: '#16191D',
+  line: '#22262C',
+  line2: '#2E333B',
+  text: '#ECEDEF',
+  mute: '#9AA1AB',
+  dim: '#5E6570',
+  accent: '#F0A53A',
 }
 
 export const r1 = (n) => Math.round(n * 10) / 10
@@ -40,34 +40,51 @@ const FONTS = {
   mono: face('jetbrains-mono', [400, 500, 600]),
 }
 
-function run(font, str, size, track) {
+// Every distinct glyph at a given size is outlined once into <defs> and then
+// referenced by <use>. Repeated letters were the whole file size.
+const GLYPHS = new Map()
+
+function run(key, font, str, size, track) {
   const s = size / font.unitsPerEm
   const prec = size < 20 ? 2 : 1
   let x = 0
-  let d = ''
   let prev = null
+  const put = []
   for (const ch of str) {
     const g = font.charToGlyph(ch)
-    // A missing glyph silently becomes a tofu box in the outlined SVG, so shout.
-    if (ch !== ' ' && (g.index === 0 || g.name === '.notdef')) console.warn(`  ! no glyph for ${JSON.stringify(ch)} in ${JSON.stringify(str)}`)
+    if (ch !== ' ' && (g.index === 0 || g.name === '.notdef'))
+      console.warn(`  ! no glyph for ${JSON.stringify(ch)} in ${JSON.stringify(str)}`)
     if (prev) x += font.getKerningValue(prev, g) * s
-    if (ch !== ' ') d += g.getPath(x, 0, size).toPathData(prec)
+    if (ch !== ' ') {
+      const id = `${key}-${size}-${g.index}`
+      if (!GLYPHS.has(id)) GLYPHS.set(id, g.getPath(0, 0, size).toPathData(prec))
+      put.push([id, x])
+    }
     x += g.advanceWidth * s + track * size
     prev = g
   }
-  return { d, width: x - track * size }
+  return { put, width: x - track * size }
+}
+
+export function defs() {
+  if (!GLYPHS.size) return ''
+  const out = [...GLYPHS].map(([id, d]) => `<path id="${id}" d="${d}"/>`).join('')
+  GLYPHS.clear()
+  return `<defs>${out}</defs>`
 }
 
 const fontOf = (o) => (o.d ? FONTS.display[400] : o.mono ? FONTS.mono[o.w ?? 400] : FONTS.sans[o.w ?? 400])
+const keyOf = (o) => (o.d ? 'd' : o.mono ? `m${o.w ?? 400}` : `s${o.w ?? 400}`)
 
-export const tw = (str, o = {}) => run(fontOf(o), str, o.size ?? 16, o.track ?? 0).width
+export const tw = (str, o = {}) => run(keyOf(o), fontOf(o), str, o.size ?? 16, o.track ?? 0).width
 
 export function text(str, o = {}) {
   const { x = 0, y = 0, size = 16, fill = C.text, track = 0, anchor = 'start', op, cls } = o
-  const { d, width } = run(fontOf(o), str, size, track)
-  if (!d) return ''
+  const { put, width } = run(keyOf(o), fontOf(o), str, size, track)
+  if (!put.length) return ''
   const dx = anchor === 'middle' ? -width / 2 : anchor === 'end' ? -width : 0
-  return `<path${cls ? ` class="${cls}"` : ''} transform="translate(${r1(x + dx)} ${r1(y)})" d="${d}" fill="${fill}"${op != null ? ` opacity="${op}"` : ''}/>`
+  const uses = put.map(([id, gx]) => `<use href="#${id}" x="${r1(x + dx + gx)}" y="${r1(y)}"/>`).join('')
+  return `<g fill="${fill}"${op != null ? ` opacity="${op}"` : ''}${cls ? ` class="${cls}"` : ''}>${uses}</g>`
 }
 
 // Greedy wrap, measured in outlined widths rather than guessed character counts.
@@ -169,6 +186,9 @@ const ICON = {
 // simple-icons dropped LinkedIn's mark, so this one is drawn here on the same
 // 24x24 grid: the stem, the dot, and the n.
 const CUSTOM = {
+  // A globe, for the portfolio link: no brand owns a personal site.
+  website:
+    'M12 1.6a10.4 10.4 0 1 0 0 20.8 10.4 10.4 0 0 0 0-20.8zm0 1.9c1.2 0 2.7 2 3.3 5.1H8.7c.6-3.1 2.1-5.1 3.3-5.1zM7.1 4.6a13.7 13.7 0 0 0-1.3 4H3.9a8.6 8.6 0 0 1 3.2-4zM12 20.5c-1.2 0-2.7-2-3.3-5.1h6.6c-.6 3.1-2.1 5.1-3.3 5.1zm-3.6-7a21 21 0 0 1 0-3h7.2a21 21 0 0 1 0 3zm-4.9 0a8.7 8.7 0 0 1 0-3h3a23 23 0 0 0 0 3zm13.4-3h3a8.7 8.7 0 0 1 0 3h-3a23 23 0 0 0 0-3zm1.2-1.9h-1.9a13.7 13.7 0 0 0-1.3-4 8.6 8.6 0 0 1 3.2 4zM5.8 15.4a13.7 13.7 0 0 0 1.3 4 8.6 8.6 0 0 1-3.2-4zm11.1 4a13.7 13.7 0 0 0 1.3-4h1.9a8.6 8.6 0 0 1-3.2 4z',
   linkedin:
     'M2.6 9.3h3.9V20H2.6zM4.55 2.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM9 9.3h3.7v1.5c.6-1 1.8-1.8 3.5-1.8 3 0 4.6 1.9 4.6 5.3V20h-3.9v-5.1c0-1.6-.6-2.6-2-2.6-1.2 0-1.9.8-2.2 1.6-.1.3-.1.7-.1 1.1V20H9z',
 }
@@ -190,6 +210,8 @@ export function svg(w, h, body, label) {
     `@keyframes fade{0%,100%{opacity:.35}50%{opacity:1}}` +
     `@keyframes slide{0%{transform:translateX(0)}50%{transform:translateX(5px)}100%{transform:translateX(0)}}` +
     `.pulse{animation:fade 3.2s ease-in-out infinite}.drift{animation:slide 4s ease-in-out infinite}</style>` +
+    // defs() must come after the body is built: that is when the glyph set is known.
+    defs() +
     body +
     `</svg>`
   )
