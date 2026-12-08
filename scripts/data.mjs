@@ -6,7 +6,8 @@ export const me = {
   name: 'TAHSAN ZAHID',
   role: 'Software Engineer',
   tag: 'Backend, geospatial systems and on-device apps — plus the LLM pipelines around them.',
-  blurb: 'React Native and Kotlin apps people open twice, Next.js that feels instant, and the hard parts pushed down into Postgres.',
+  blurb:
+    'Software engineer with a year of independent product work alongside professional backend experience — most recently 95 endpoints across 15 modules on a Fastify and TypeScript service, with PostgreSQL, Drizzle, Redis and Zod. I build full-stack applications and AI-powered workflows in Node, FastAPI, React, Next.js, LangChain and LangGraph, with most of the engineering attention on API design, performance and geospatial systems.',
   location: 'Dhaka, Bangladesh',
   facts: ['B.Sc. CSE \u00b7 RUET \u00b7 2023\u20142027', '200+ LeetCode solved', '2 papers \u00b7 AACL-IJCNLP, ICCIT'],
 }
